@@ -1,0 +1,24 @@
+class Aquarium(
+    var width: Int = 20,
+    var height: Int = 40,
+    var length: Int = 100,
+    var fishVolume: Int = 1000,
+    var fishTankRate: Int = 80
+) {
+
+    fun getNumberOfFish(): Int {
+        // jumlah ikan dihitung berdasarkan volume aquarium dan volume ikan
+        val tankVolume = width * height * length
+        return (tankVolume / fishVolume) * fishTankRate / 100
+    }
+
+    fun getFishTank(): Int {
+        return width * height * length
+    }
+}
+
+fun main() {
+    val aquarium = Aquarium()
+    println("Volume Aquarium: ${aquarium.getFishTank()}")
+    println("Jumlah Ikan yang bisa ditampung: ${aquarium.getNumberOfFish()}")
+}
